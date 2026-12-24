@@ -50,3 +50,48 @@
         clips.forEach(other => { if (other !== clip) other.pause(); });
     });
 }
+
+{
+    const hero = document.querySelector('.bg');
+    if (hero) {
+        for (let i = 0; i < 26; i++) {
+            const spark = document.createElement('i');
+            spark.className = 'ember';
+            spark.setAttribute('aria-hidden', 'true');
+            spark.style.left = (i + Math.random()) * 100 / 26 + '%';
+            spark.style.setProperty('--duration', 6 + Math.random() * 7 + 's');
+            spark.style.setProperty('--drift', Math.random() * 160 - 80 + 'px');
+            spark.style.animationDelay = -Math.random() * 13 + 's';
+            hero.append(spark);
+        }
+    }
+
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (motion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            let order = 0;
+            for (const {target, isIntersecting} of entries) {
+                if (!isIntersecting) continue;
+                observer.unobserve(target);
+                target.style.setProperty('--delay', Math.min(order++, 4) * 85 + 'ms');
+                target.style.setProperty('--angle', order % 2 ? '-3deg' : '3deg');
+                target.classList.add('arriving');
+            }
+        });
+        document.querySelectorAll('.stories a, .grid > *, .discover h2, #event .zoom')
+            .forEach(item => observer.observe(item));
+    }
+
+    document.querySelectorAll('.stories a').forEach(card => {
+        card.addEventListener('pointermove', event => {
+            if (!motion.matches || event.pointerType !== 'mouse') return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--rx', (0.5 - (event.clientY - rect.top) / rect.height) * 12 + 'deg');
+            card.style.setProperty('--ry', ((event.clientX - rect.left) / rect.width - 0.5) * 14 + 'deg');
+        });
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--rx');
+            card.style.removeProperty('--ry');
+        });
+    });
+}
