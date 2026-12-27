@@ -63,6 +63,32 @@ nav,footer { border-block:1px solid #c9a04c55; }
 .bg { padding-bottom:5rem; }
 .bg h1 { text-shadow:0 4px 22px #160407; }
 .subtitle::after { content:""; display:block; width:4rem; height:1px; background:var(--gold); margin:1rem auto; }
+.reviews { text-align:center; }
+.review-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));
+    gap:1rem;
+}
+.review-grid figure {
+    display:flex;
+    flex-direction:column;
+    gap:.75rem;
+    padding:1.5rem;
+    background:var(--wine);
+    color:var(--cream);
+}
+.review-grid span { color:var(--gold); letter-spacing:.15em; }
+.review-grid figcaption { margin-top:auto; padding:0; color:var(--gold); }
+.reviews summary {
+    width:fit-content;
+    margin:1.5rem auto 0;
+    padding:.6rem 1.25rem;
+    border:1px solid currentColor;
+    color:var(--wine);
+    font-weight:700;
+    cursor:pointer;
+}
+.reviews details[open] summary { margin-bottom:1.5rem; }
 .discover { text-align:center; background:linear-gradient(var(--wine),var(--deep)); }
 .stories { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
 .stories a { position:relative; overflow:hidden; border:1px solid #c9a04c88; }
